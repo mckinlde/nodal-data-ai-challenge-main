@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    env_file: 
+      - .env.example
+      - .env
+
+  app:
+    build: .
+    env_file: 
+      - .env.example
+      - .env
+    depends_on:
+      - postgres
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
